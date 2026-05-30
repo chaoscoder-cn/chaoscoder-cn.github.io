@@ -9,8 +9,8 @@ Create Markdown files under `source/_posts/`.
 ```md
 ---
 title: 文章标题
-date: 2026-05-30
-创建时间: 2026-05-30
+date: 2023-05-30
+创建时间: 2023-05-30
 categories:
   - 图形学
   - 软光栅

@@ -37,7 +37,7 @@ function formatDate(date) {
 function normalizeObsidianImages(content) {
   const withImages = content.replace(/!\[\[([^|\]\n]+)(?:\|[^\]\n]+)?\]\]/g, (_match, target) => {
     const filename = target.trim();
-    return `![${filename}](./${encodeURI(filename)})`;
+    return `![](./${encodeURI(filename)})`;
   });
 
   return withImages

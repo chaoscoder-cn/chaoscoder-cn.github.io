@@ -50,7 +50,7 @@ function readList(frontMatter, key) {
 function normalizeObsidianImages(markdown) {
   const withImages = markdown.replace(/!\[\[([^|\]\n]+)(?:\|[^\]\n]+)?\]\]/g, (_match, target) => {
     const filename = target.trim();
-    return `![${filename}](./${encodeURI(filename)})`;
+    return `![](./${encodeURI(filename)})`;
   });
 
   return withImages
