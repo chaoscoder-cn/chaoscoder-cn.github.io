@@ -1,0 +1,33 @@
+:root {
+  --chaos-accent: #0f766e;
+  --chaos-ink: #1f2937;
+}
+
+body {
+  letter-spacing: 0;
+}
+
+.markdown-body img,
+.post-content img {
+  border-radius: 8px;
+  box-shadow: 0 10px 32px rgba(15, 23, 42, 0.12);
+}
+
+.markdown-body figure.highlight,
+.post-content figure.highlight {
+  border-radius: 8px;
+}
+
+.navbar .navbar-brand {
+  font-weight: 700;
+}
+
+.index-card .post-meta,
+.post-metas {
+  color: rgba(31, 41, 55, 0.72);
+}
+
+.category-list-count,
+.tag-list-count {
+  color: var(--chaos-accent);
+}
