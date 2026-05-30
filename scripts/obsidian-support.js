@@ -35,16 +35,20 @@ function formatDate(date) {
 }
 
 function normalizeObsidianImages(content) {
-  const withSpaces = content.replace(/\t/g, '  ');
+  const withSpaces = content
+    .replace(/\t/g, '  ')
+    .split(/\r?\n/)
+    .map(line => line.replace(/^ {4,}((?:[-*+]|\d+[.)])\s+)/, '  $1'))
+    .join('\n');
   const withImages = withSpaces.replace(/!\[\[([^|\]\n]+)(?:\|[^\]\n]+)?\]\]/g, (_match, target) => {
     const filename = target.trim();
     return `![](./${encodeURI(filename)})`;
   });
 
   return withImages
-    .replace(/([^\s\n])\$\$/g, '$1\n$$')
-    .replace(/\$\$([^\s\n])/g, '$$\n$1')
-    .replace(/([^\s\n])\$\$/g, '$1\n$$');
+    .replace(/([^\s\n])\$\$/g, (_match, prefix) => `${prefix}\n$$`)
+    .replace(/\$\$([^\s\n])/g, (_match, suffix) => `$$\n${suffix}`)
+    .replace(/([^\s\n])\$\$/g, (_match, prefix) => `${prefix}\n$$`);
 }
 
 hexo.extend.filter.register('before_post_render', data => {
