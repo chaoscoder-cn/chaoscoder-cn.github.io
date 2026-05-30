@@ -3,6 +3,16 @@
   --chaos-ink: #1f2937;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not([data-user-color-scheme]) {
+    --chaos-accent: #5eead4;
+  }
+}
+
+html[data-user-color-scheme="dark"] {
+  --chaos-accent: #5eead4;
+}
+
 body {
   letter-spacing: 0;
 }
@@ -24,7 +34,91 @@ body {
 
 .index-card .post-meta,
 .post-metas {
-  color: rgba(31, 41, 55, 0.72);
+  color: var(--sec-text-color);
+}
+
+.index-card .post-meta a,
+.post-metas a {
+  color: var(--sec-text-color);
+}
+
+.markdown-body pre,
+.markdown-body pre code,
+.markdown-body code.hljs,
+.markdown-body .hljs,
+.markdown-body .highlight pre,
+.markdown-body .code-wrapper pre,
+.markdown-body figure.highlight td.gutter {
+  color: var(--post-text-color);
+}
+
+.markdown-body pre,
+.markdown-body pre code,
+.markdown-body code.hljs,
+.markdown-body .hljs,
+.markdown-body .highlight pre,
+.markdown-body .code-wrapper pre,
+.markdown-body figure.highlight td.gutter {
+  background-color: var(--highlight-bg-color);
+}
+
+.markdown-body pre {
+  border: 1px solid var(--line-color);
+  border-radius: 8px;
+}
+
+.markdown-body pre code {
+  border-radius: 0;
+}
+
+html[data-user-color-scheme="dark"] .markdown-body pre,
+html[data-user-color-scheme="dark"] .markdown-body pre code,
+html[data-user-color-scheme="dark"] .markdown-body code.hljs,
+html[data-user-color-scheme="dark"] .markdown-body .hljs,
+html[data-user-color-scheme="dark"] .markdown-body .highlight pre,
+html[data-user-color-scheme="dark"] .markdown-body .code-wrapper pre,
+html[data-user-color-scheme="dark"] .markdown-body figure.highlight td.gutter {
+  color: #d7dde7;
+  background-color: #202734;
+}
+
+html[data-user-color-scheme="dark"] .markdown-body pre {
+  border-color: #3a4658;
+}
+
+html[data-user-color-scheme="dark"] .markdown-body .hljs-keyword,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-selector-tag,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-literal,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-section,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-link {
+  color: #93c5fd;
+}
+
+html[data-user-color-scheme="dark"] .markdown-body .hljs-string,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-title,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-name,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-type,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-attribute,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-symbol,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-bullet,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-built_in,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-addition,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-variable,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-template-tag,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-template-variable,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-attr,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-number,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-property,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-operator,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-punctuation {
+  color: #fca5a5;
+}
+
+html[data-user-color-scheme="dark"] .markdown-body .hljs-comment,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-quote,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-deletion,
+html[data-user-color-scheme="dark"] .markdown-body .hljs-meta {
+  color: #9ca3af;
 }
 
 .category-list-count,
