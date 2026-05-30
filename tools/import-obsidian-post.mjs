@@ -48,7 +48,8 @@ function readList(frontMatter, key) {
 }
 
 function normalizeObsidianImages(markdown) {
-  const withImages = markdown.replace(/!\[\[([^|\]\n]+)(?:\|[^\]\n]+)?\]\]/g, (_match, target) => {
+  const withSpaces = markdown.replace(/\t/g, '  ');
+  const withImages = withSpaces.replace(/!\[\[([^|\]\n]+)(?:\|[^\]\n]+)?\]\]/g, (_match, target) => {
     const filename = target.trim();
     return `![](./${encodeURI(filename)})`;
   });
